@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Cyber Crime Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--accent-blue),#1d3557);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;">
+            <i class="bi bi-person-plus-fill text-white"></i>
+          </div>
+          <h2 class="fw-raj" style="font-size:1.9rem;">Citizen Registration</h2>
+          <p style="color:var(--text-muted);font-size:0.88rem;">Create your account to file cybercrime complaints</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <div class="form-container">
+          <form id="registerForm" novalidate>
+
+            <!-- ── Section 1: Personal Info ── -->
+            <div class="form-section-title"><i class="bi bi-person me-2"></i>Personal Information</div>
+            <div class="row gy-3 mb-4">
+
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required />
+                <div class="invalid-feedback" id="fullNameErr"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required />
+                <div class="invalid-feedback" id="emailErr"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Mobile Number *</label>
+                <div class="input-group">
+                  <span class="input-group-text" style="background:var(--navy-light);border-color:var(--border);color:var(--text-muted);">+91</span>
+                  <input type="text" class="form-control" id="phone" placeholder="10-digit mobile number" maxlength="10" required />
+                </div>
+                <div class="invalid-feedback" id="phoneErr"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="state" class="form-label">State *</label>
+                <select class="form-select" id="state" required>
+                  <option value="">— Select your state —</option>
+                  <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                  <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+                  <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                  <option>Himachal Pradesh</option><option>Jharkhand</option>
+                  <option>Karnataka</option><option>Kerala</option>
+                  <option>Madhya Pradesh</option><option>Maharashtra</option>
+                  <option>Manipur</option><option>Meghalaya</option>
+                  <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+                  <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
+                  <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+                  <option>Uttar Pradesh</option><option>Uttarakhand</option>
+                  <option>West Bengal</option><option>Delhi</option>
+                  <option>Jammu &amp; Kashmir</option><option>Ladakh</option>
+                  <option>Chandigarh</option><option>Puducherry</option>
+                </select>
+                <div class="invalid-feedback" id="stateErr"></div>
+              </div>
+
+            </div>
+
+            <!-- ── Section 2: Security ── -->
+            <div class="form-section-title"><i class="bi bi-lock me-2"></i>Security Credentials</div>
+            <div class="row gy-3 mb-4">
+
+              <div class="col-md-6">
+                <label for="password" class="form-label">Password *</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" placeholder="Create a strong password" required />
+                  <button type="button" class="input-group-text" id="togglePwd" style="background:var(--navy-light);border-color:var(--border);color:var(--text-muted);cursor:pointer;">
+                    <i class="bi bi-eye" id="eyeIcon"></i>
+                  </button>
+                </div>
+                <!-- Strength Bar -->
+                <div class="password-strength-bar mt-2">
+                  <div class="password-strength-fill" id="strengthFill"></div>
+                </div>
+                <div class="strength-label" id="strengthLabel"></div>
+                <div class="invalid-feedback" id="passwordErr"></div>
+                <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">
+                  Min 8 chars, uppercase, number &amp; special character
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter your password" required />
+                  <button type="button" class="input-group-text" id="toggleCPwd" style="background:var(--navy-light);border-color:var(--border);color:var(--text-muted);cursor:pointer;">
+                    <i class="bi bi-eye" id="eyeIcon2"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback" id="confirmPasswordErr"></div>
+              </div>
+
+            </div>
+
+            <!-- Terms -->
+            <div class="mb-4">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="terms" required
+                  style="background:var(--navy-light);border-color:var(--border);" />
+                <label for="terms" class="form-check-label" style="color:var(--text-muted);font-size:0.85rem;">
+                  I agree to the <a href="#" style="color:var(--accent-red);">Terms &amp; Conditions</a> and
+                  <a href="#" style="color:var(--accent-red);">Privacy Policy</a> *
+                </label>
+                <div class="invalid-feedback" id="termsErr"></div>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-3 flex-wrap">
+              <button type="submit" class="btn-primary-custom" id="registerBtn">
+                <i class="bi bi-person-check-fill"></i> Create Account
+              </button>
+              <button type="reset" class="btn-outline-custom" onclick="resetAllFields()">
+                <i class="bi bi-x-circle"></i> Reset Form
+              </button>
+            </div>
+
+          </form>
+
+          <hr style="border-color:var(--border);margin:1.5rem 0;" />
+          <p class="text-center" style="color:var(--text-muted);font-size:0.87rem;">
+            Already have an account?
+            <a href="/login" style="color:var(--accent-red);text-decoration:none;font-weight:600;">Login here</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('register');
+      renderFooter();
+      if (Auth.isLoggedIn()) window.location.href = '/dashboard';
+    });
+
+    // ── Toggle Password ──
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const p = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      p.type = p.type === 'password' ? 'text' : 'password';
+      icon.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+    document.getElementById('toggleCPwd').addEventListener('click', () => {
+      const p = document.getElementById('confirmPassword');
+      const icon = document.getElementById('eyeIcon2');
+      p.type = p.type === 'password' ? 'text' : 'password';
+      icon.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+
+    // ── Password Strength ──
+    document.getElementById('password').addEventListener('input', function() {
+      const result = checkPasswordStrength(this.value);
+      const fill = document.getElementById('strengthFill');
+      fill.className = `password-strength-fill ${result.className}`;
+      fill.style.width = result.width;
+      document.getElementById('strengthLabel').textContent = result.score > 0 ? result.label : '';
+      document.getElementById('strengthLabel').style.color =
+        result.score <= 1 ? 'var(--accent-red)' :
+        result.score === 2 ? 'var(--accent-gold)' :
+        result.score === 3 ? '#2980b9' : 'var(--success)';
+    });
+
+    // ── Client-side Validation ──
+    function validateForm() {
+      let valid = true;
+
+      const fields = {
+        fullName: { el: document.getElementById('fullName'), err: document.getElementById('fullNameErr') },
+        email:    { el: document.getElementById('email'),    err: document.getElementById('emailErr') },
+        phone:    { el: document.getElementById('phone'),    err: document.getElementById('phoneErr') },
+        state:    { el: document.getElementById('state'),    err: document.getElementById('stateErr') },
+        password: { el: document.getElementById('password'), err: document.getElementById('passwordErr') },
+        confirmPassword: { el: document.getElementById('confirmPassword'), err: document.getElementById('confirmPasswordErr') },
+        terms:    { el: document.getElementById('terms'),    err: document.getElementById('termsErr') }
+      };
+
+      // Full name
+      if (!fields.fullName.el.value.trim() || fields.fullName.el.value.trim().length < 3) {
+        setFieldInvalid(fields.fullName.el, fields.fullName.err, 'Full name must be at least 3 characters.');
+        valid = false;
+      } else setFieldValid(fields.fullName.el, fields.fullName.err);
+
+      // Email
+      if (!fields.email.el.value.trim()) {
+        setFieldInvalid(fields.email.el, fields.email.err, 'Email is required.');
+        valid = false;
+      } else if (!validateEmail(fields.email.el.value)) {
+        setFieldInvalid(fields.email.el, fields.email.err, 'Enter a valid email address.');
+        valid = false;
+      } else setFieldValid(fields.email.el, fields.email.err);
+
+      // Phone
+      if (!fields.phone.el.value.trim()) {
+        setFieldInvalid(fields.phone.el, fields.phone.err, 'Mobile number is required.');
+        valid = false;
+      } else if (!validatePhone(fields.phone.el.value)) {
+        setFieldInvalid(fields.phone.el, fields.phone.err, 'Enter a valid 10-digit Indian mobile number.');
+        valid = false;
+      } else setFieldValid(fields.phone.el, fields.phone.err);
+
+      // State
+      if (!fields.state.el.value) {
+        setFieldInvalid(fields.state.el, fields.state.err, 'Please select your state.');
+        valid = false;
+      } else setFieldValid(fields.state.el, fields.state.err);
+
+      // Password
+      const pwd = fields.password.el.value;
+      if (!pwd) {
+        setFieldInvalid(fields.password.el, fields.password.err, 'Password is required.');
+        valid = false;
+      } else if (pwd.length < 8) {
+        setFieldInvalid(fields.password.el, fields.password.err, 'Password must be at least 8 characters.');
+        valid = false;
+      } else if (!/[A-Z]/.test(pwd)) {
+        setFieldInvalid(fields.password.el, fields.password.err, 'Password must contain at least one uppercase letter.');
+        valid = false;
+      } else if (!/[0-9]/.test(pwd)) {
+        setFieldInvalid(fields.password.el, fields.password.err, 'Password must contain at least one number.');
+        valid = false;
+      } else if (!/[^A-Za-z0-9]/.test(pwd)) {
+        setFieldInvalid(fields.password.el, fields.password.err, 'Password must contain at least one special character (@, #, $, etc.).');
+        valid = false;
+      } else setFieldValid(fields.password.el, fields.password.err);
+
+      // Confirm password
+      if (!fields.confirmPassword.el.value) {
+        setFieldInvalid(fields.confirmPassword.el, fields.confirmPassword.err, 'Please confirm your password.');
+        valid = false;
+      } else if (fields.confirmPassword.el.value !== pwd) {
+        setFieldInvalid(fields.confirmPassword.el, fields.confirmPassword.err, 'Passwords do not match.');
+        valid = false;
+      } else setFieldValid(fields.confirmPassword.el, fields.confirmPassword.err);
+
+      // Terms
+      if (!fields.terms.el.checked) {
+        fields.terms.el.classList.add('is-invalid');
+        fields.terms.err.textContent = 'You must accept the Terms & Conditions.';
+        valid = false;
+      } else {
+        fields.terms.el.classList.remove('is-invalid');
+      }
+
+      return valid;
+    }
+
+    function resetAllFields() {
+      ['fullName','email','phone','state','password','confirmPassword','terms'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) clearField(el);
+      });
+      document.getElementById('alertBox').innerHTML = '';
+      document.getElementById('strengthFill').style.width = '0%';
+      document.getElementById('strengthLabel').textContent = '';
+    }
+
+    // ── Submit Handler ──
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      const btn = document.getElementById('registerBtn');
+      setButtonLoading(btn, true);
+      document.getElementById('alertBox').innerHTML = '';
+
+      try {
+        const { ok, data } = await apiRequest('POST', '/auth/register', {
+          fullName: document.getElementById('fullName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          password: document.getElementById('password').value,
+          state: document.getElementById('state').value
+        });
+
+        if (ok) {
+          Auth.save(data.token, data.user);
+          document.getElementById('alertBox').innerHTML = `
+            <div class="alert-custom alert-success-custom">
+              <i class="bi bi-check-circle-fill"></i>
+              ${data.message} Redirecting to dashboard...
+            </div>`;
+          setTimeout(() => window.location.href = '/dashboard', 1500);
+        } else {
+          document.getElementById('alertBox').innerHTML = `
+            <div class="alert-custom alert-error-custom">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              ${data.message}
+            </div>`;
+          setButtonLoading(btn, false);
+        }
+      } catch (err) {
+        document.getElementById('alertBox').innerHTML = `
+          <div class="alert-custom alert-error-custom">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Network error. Please try again.
+          </div>`;
+        setButtonLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>

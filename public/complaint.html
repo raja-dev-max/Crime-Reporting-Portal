@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Complaint — Cyber Crime Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active">File Complaint</li>
+        </ol>
+      </nav>
+      <h1 class="fw-raj mt-1"><i class="bi bi-file-earmark-plus me-2 text-red"></i>File a Cybercrime Complaint</h1>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-top:0.3rem;">All information provided will be treated with strict confidentiality.</p>
+    </div>
+  </div>
+
+  <div class="container pb-5">
+    <div id="alertBox" class="mb-3"></div>
+
+    <div class="row gy-4">
+      <!-- Main Form -->
+      <div class="col-lg-8">
+        <div class="form-container">
+          <form id="complaintForm" novalidate>
+
+            <!-- ── Section 1: Complainant Info ── -->
+            <div class="form-section-title"><i class="bi bi-person me-2"></i>Complainant Information</div>
+            <div class="row gy-3 mb-4">
+
+              <div class="col-md-6">
+                <label for="complainantName" class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="complainantName" placeholder="Your full name" required />
+                <div class="invalid-feedback" id="nameErr"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="email" placeholder="Your email address" required />
+                <div class="invalid-feedback" id="emailErr"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="phone" class="form-label">Contact Number *</label>
+                <div class="input-group">
+                  <span class="input-group-text" style="background:var(--navy-light);border-color:var(--border);color:var(--text-muted);">+91</span>
+                  <input type="text" class="form-control" id="phone" placeholder="10-digit number" maxlength="10" required />
+                </div>
+                <div class="invalid-feedback" id="phoneErr"></div>
+              </div>
+
+            </div>
+
+            <!-- ── Section 2: Incident Details ── -->
+            <div class="form-section-title"><i class="bi bi-exclamation-triangle me-2"></i>Incident Details</div>
+            <div class="row gy-3 mb-4">
+
+              <div class="col-md-6">
+                <label for="crimeType" class="form-label">Type of Cybercrime *</label>
+                <select class="form-select" id="crimeType" required>
+                  <option value="">— Select Crime Type —</option>
+                  <option>Online Fraud</option>
+                  <option>Cyberbullying</option>
+                  <option>Identity Theft</option>
+                  <option>Phishing</option>
+                  <option>Hacking</option>
+                  <option>Child Pornography</option>
+                  <option>Online Harassment</option>
+                  <option>Ransomware</option>
+                  <option>Social Media Crime</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback" id="crimeTypeErr"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="incidentDate" class="form-label">Date of Incident *</label>
+                <input type="date" class="form-control" id="incidentDate" required />
+                <div class="invalid-feedback" id="incidentDateErr"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="incidentLocation" class="form-label">Location of Incident *</label>
+                <input type="text" class="form-control" id="incidentLocation" placeholder="City, State where the incident occurred" required />
+                <div class="invalid-feedback" id="locationErr"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="description" class="form-label">Detailed Description *</label>
+                <textarea class="form-control" id="description" rows="5"
+                  placeholder="Describe the cybercrime incident in detail. Include what happened, how it happened, any links/URLs involved, financial loss if any, etc. (minimum 20 characters)" required></textarea>
+                <div class="d-flex justify-content-between mt-1">
+                  <div class="invalid-feedback" id="descriptionErr"></div>
+                  <small style="color:var(--text-muted);" id="charCount">0 characters</small>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ── Section 3: Suspect Info ── -->
+            <div class="form-section-title"><i class="bi bi-search me-2"></i>Suspect Information (Optional)</div>
+            <div class="row gy-3 mb-4">
+
+              <div class="col-12">
+                <label for="suspectInfo" class="form-label">Suspect Details</label>
+                <textarea class="form-control" id="suspectInfo" rows="3"
+                  placeholder="Any known information about the suspect: name, phone number, email ID, social media profile, website URL, bank account number, etc."></textarea>
+              </div>
+
+              <div class="col-12">
+                <label for="evidenceInfo" class="form-label">Evidence Description</label>
+                <textarea class="form-control" id="evidenceInfo" rows="3"
+                  placeholder="Describe any evidence you have: screenshots, call recordings, transaction IDs, emails, social media posts, etc."></textarea>
+              </div>
+
+            </div>
+
+            <!-- Declaration -->
+            <div class="card-dark mb-4" style="border-color:rgba(244,162,97,0.3);padding:1rem 1.2rem;">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="declaration" required
+                  style="background:var(--navy-light);border-color:var(--border);" />
+                <label class="form-check-label" for="declaration" style="font-size:0.82rem;color:var(--text-muted);">
+                  I hereby declare that the information provided above is true and correct to the best of my knowledge. I understand that providing false information is a punishable offence. *
+                </label>
+                <div class="invalid-feedback" id="declarationErr"></div>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-3 flex-wrap">
+              <button type="submit" class="btn-primary-custom" id="submitBtn">
+                <i class="bi bi-send-fill"></i> Submit Complaint
+              </button>
+              <button type="reset" class="btn-outline-custom" onclick="resetComplaintForm()">
+                <i class="bi bi-x-circle"></i> Reset Form
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <div class="col-lg-4">
+        <div class="card-dark mb-3">
+          <div class="card-icon icon-red"><i class="bi bi-info-circle"></i></div>
+          <h6 class="fw-raj">Before You Submit</h6>
+          <ul style="color:var(--text-muted);font-size:0.82rem;line-height:1.8;padding-left:1rem;">
+            <li>Gather all available evidence</li>
+            <li>Note down dates and times</li>
+            <li>Save all screenshots and records</li>
+            <li>Do not delete any messages</li>
+            <li>Keep transaction records safe</li>
+          </ul>
+        </div>
+
+        <div class="card-dark mb-3" style="border-color:rgba(230,57,70,0.3);">
+          <div class="card-icon icon-red"><i class="bi bi-telephone"></i></div>
+          <h6 class="fw-raj">Need Immediate Help?</h6>
+          <p style="color:var(--text-muted);font-size:0.82rem;">Call the National Cyber Helpline immediately.</p>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--accent-red);">1930</div>
+          <div style="font-size:0.73rem;color:var(--text-muted);">Available 24×7</div>
+        </div>
+
+        <div class="card-dark">
+          <div class="card-icon icon-blue"><i class="bi bi-clock-history"></i></div>
+          <h6 class="fw-raj">Processing Timeline</h6>
+          <div style="font-size:0.82rem;color:var(--text-muted);">
+            <div class="d-flex justify-content-between py-1" style="border-bottom:1px solid var(--border);">
+              <span>Acknowledgement</span><span style="color:white;">24 hours</span>
+            </div>
+            <div class="d-flex justify-content-between py-1" style="border-bottom:1px solid var(--border);">
+              <span>Initial Review</span><span style="color:white;">3–5 days</span>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span>Investigation Start</span><span style="color:white;">7–15 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center py-4">
+          <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+          <h4 class="fw-raj">Complaint Submitted!</h4>
+          <p style="color:var(--text-muted);font-size:0.9rem;" id="successMessage"></p>
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="/dashboard" class="btn-primary-custom"><i class="bi bi-grid"></i> View Dashboard</a>
+            <button onclick="document.getElementById('successModal').querySelector('[data-bs-dismiss]').click()" class="btn-outline-custom">Close</button>
+          </div>
+        </div>
+        <button class="d-none" data-bs-dismiss="modal"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNavbar('complaint');
+      renderFooter();
+
+      if (!requireAuth()) return;
+
+      // Pre-fill from logged-in user
+      const user = Auth.getUser();
+      if (user) {
+        document.getElementById('complainantName').value = user.fullName || '';
+        document.getElementById('email').value = user.email || '';
+      }
+
+      // Set max date to today for incident date
+      document.getElementById('incidentDate').max = new Date().toISOString().split('T')[0];
+
+      // Character counter for description
+      document.getElementById('description').addEventListener('input', function() {
+        document.getElementById('charCount').textContent = this.value.length + ' characters';
+      });
+    });
+
+    function validateComplaintForm() {
+      let valid = true;
+
+      const name = document.getElementById('complainantName');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const crimeType = document.getElementById('crimeType');
+      const incidentDate = document.getElementById('incidentDate');
+      const location = document.getElementById('incidentLocation');
+      const description = document.getElementById('description');
+      const declaration = document.getElementById('declaration');
+
+      if (!name.value.trim() || name.value.trim().length < 3) {
+        setFieldInvalid(name, document.getElementById('nameErr'), 'Please enter your full name (min 3 chars).');
+        valid = false;
+      } else setFieldValid(name, document.getElementById('nameErr'));
+
+      if (!email.value.trim() || !validateEmail(email.value)) {
+        setFieldInvalid(email, document.getElementById('emailErr'), 'Please enter a valid email address.');
+        valid = false;
+      } else setFieldValid(email, document.getElementById('emailErr'));
+
+      if (!phone.value.trim() || !validatePhone(phone.value)) {
+        setFieldInvalid(phone, document.getElementById('phoneErr'), 'Enter a valid 10-digit mobile number.');
+        valid = false;
+      } else setFieldValid(phone, document.getElementById('phoneErr'));
+
+      if (!crimeType.value) {
+        setFieldInvalid(crimeType, document.getElementById('crimeTypeErr'), 'Please select the type of cybercrime.');
+        valid = false;
+      } else setFieldValid(crimeType, document.getElementById('crimeTypeErr'));
+
+      if (!incidentDate.value) {
+        setFieldInvalid(incidentDate, document.getElementById('incidentDateErr'), 'Please select the date of incident.');
+        valid = false;
+      } else {
+        if (new Date(incidentDate.value) > new Date()) {
+          setFieldInvalid(incidentDate, document.getElementById('incidentDateErr'), 'Incident date cannot be in the future.');
+          valid = false;
+        } else setFieldValid(incidentDate, document.getElementById('incidentDateErr'));
+      }
+
+      if (!location.value.trim()) {
+        setFieldInvalid(location, document.getElementById('locationErr'), 'Incident location is required.');
+        valid = false;
+      } else setFieldValid(location, document.getElementById('locationErr'));
+
+      if (!description.value.trim() || description.value.trim().length < 20) {
+        setFieldInvalid(description, document.getElementById('descriptionErr'), 'Please provide at least 20 characters of description.');
+        valid = false;
+      } else setFieldValid(description, document.getElementById('descriptionErr'));
+
+      if (!declaration.checked) {
+        declaration.classList.add('is-invalid');
+        document.getElementById('declarationErr').textContent = 'You must accept the declaration.';
+        valid = false;
+      } else declaration.classList.remove('is-invalid');
+
+      return valid;
+    }
+
+    function resetComplaintForm() {
+      ['complainantName','email','phone','crimeType','incidentDate','incidentLocation',
+       'description','suspectInfo','evidenceInfo','declaration'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) clearField(el);
+      });
+      document.getElementById('charCount').textContent = '0 characters';
+      document.getElementById('alertBox').innerHTML = '';
+    }
+
+    document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateComplaintForm()) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      setButtonLoading(btn, true);
+
+      try {
+        const { ok, data } = await apiRequest('POST', '/complaints', {
+          complainantName: document.getElementById('complainantName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          crimeType: document.getElementById('crimeType').value,
+          incidentDate: document.getElementById('incidentDate').value,
+          incidentLocation: document.getElementById('incidentLocation').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          suspectInfo: document.getElementById('suspectInfo').value.trim() || 'Unknown',
+          evidenceInfo: document.getElementById('evidenceInfo').value.trim() || 'None'
+        }, true);
+
+        if (ok) {
+          document.getElementById('successMessage').textContent = data.message;
+          const modal = new bootstrap.Modal(document.getElementById('successModal'));
+          modal.show();
+          document.getElementById('complaintForm').reset();
+          resetComplaintForm();
+        } else {
+          document.getElementById('alertBox').innerHTML = `
+            <div class="alert-custom alert-error-custom">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              ${data.message}
+            </div>`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } catch (err) {
+        document.getElementById('alertBox').innerHTML = `
+          <div class="alert-custom alert-error-custom">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Network error. Please try again.
+          </div>`;
+      } finally {
+        setButtonLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>

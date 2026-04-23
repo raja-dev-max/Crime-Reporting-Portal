@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Cyber Crime Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <!-- Dashboard Layout -->
+  <div class="container-fluid p-0">
+    <div class="row g-0">
+
+      <!-- ── Sidebar ── -->
+      <div class="col-lg-2 col-md-3 d-none d-md-block">
+        <div class="sidebar">
+          <div class="sidebar-section-label">Main Menu</div>
+          <button class="sidebar-nav-item active" onclick="showSection('overview')" id="btn-overview">
+            <i class="bi bi-grid-1x2"></i> Overview
+          </button>
+          <button class="sidebar-nav-item" onclick="showSection('complaints')" id="btn-complaints">
+            <i class="bi bi-file-earmark-text"></i> Complaints
+          </button>
+
+          <div class="sidebar-section-label" id="adminSidebarSection" style="display:none;">Admin Tools</div>
+          <button class="sidebar-nav-item" onclick="showSection('manage')" id="btn-manage" style="display:none;">
+            <i class="bi bi-sliders2"></i> Manage Cases
+          </button>
+
+          <div class="sidebar-section-label">Actions</div>
+          <a class="sidebar-nav-item" href="/complaint">
+            <i class="bi bi-plus-circle"></i> New Complaint
+          </a>
+          <button class="sidebar-nav-item" onclick="Auth.logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Main Content ── -->
+      <div class="col-lg-10 col-md-9">
+        <div class="p-3 p-md-4">
+
+          <!-- ── OVERVIEW SECTION ── -->
+          <div id="section-overview">
+            <!-- Welcome Header -->
+            <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-2">
+              <div>
+                <h2 class="fw-raj mb-0" id="welcomeTitle">Dashboard</h2>
+                <p style="color:var(--text-muted);font-size:0.85rem;margin-top:2px;" id="welcomeSub">Loading...</p>
+              </div>
+              <a href="/complaint" class="btn-primary-custom">
+                <i class="bi bi-plus-lg"></i> New Complaint
+              </a>
+            </div>
+
+            <!-- Stat Cards (Admin) -->
+            <div id="adminStats" style="display:none;">
+              <div class="row gy-3 mb-4">
+                <div class="col-6 col-lg-3">
+                  <div class="stat-card red">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                      <div>
+                        <div class="stat-num text-red" id="statTotal">—</div>
+                        <div class="stat-label">Total Complaints</div>
+                      </div>
+                      <i class="bi bi-file-earmark-text" style="font-size:1.6rem;color:var(--accent-red);opacity:0.4;"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="stat-card gold">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                      <div>
+                        <div class="stat-num" style="color:var(--accent-gold);" id="statPending">—</div>
+                        <div class="stat-label">Pending</div>
+                      </div>
+                      <i class="bi bi-hourglass-split" style="font-size:1.6rem;color:var(--accent-gold);opacity:0.4;"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="stat-card blue">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                      <div>
+                        <div class="stat-num" style="color:var(--accent-blue);" id="statInvestigating">—</div>
+                        <div class="stat-label">Investigating</div>
+                      </div>
+                      <i class="bi bi-search" style="font-size:1.6rem;color:var(--accent-blue);opacity:0.4;"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="stat-card green">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                      <div>
+                        <div class="stat-num" style="color:var(--success);" id="statResolved">—</div>
+                        <div class="stat-label">Resolved</div>
+                      </div>
+                      <i class="bi bi-check-circle" style="font-size:1.6rem;color:var(--success);opacity:0.4;"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Crime Type Breakdown -->
+              <div class="card-dark mb-4">
+                <h6 class="fw-raj mb-3" style="color:var(--text-muted);font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;">Crime Type Distribution</h6>
+                <div id="crimeTypeChart"></div>
+              </div>
+            </div>
+
+            <!-- User stat cards -->
+            <div id="userStats">
+              <div class="row gy-3 mb-4">
+                <div class="col-6 col-md-3">
+                  <div class="stat-card red">
+                    <div class="stat-num text-red" id="userTotal">—</div>
+                    <div class="stat-label">My Complaints</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card gold">
+                    <div class="stat-num" style="color:var(--accent-gold);" id="userPending">—</div>
+                    <div class="stat-label">Pending</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card blue">
+                    <div class="stat-num" style="color:var(--accent-blue);" id="userInvestigating">—</div>
+                    <div class="stat-label">Under Investigation</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card green">
+                    <div class="stat-num" style="color:var(--success);" id="userResolved">—</div>
+                    <div class="stat-label">Resolved</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Complaints Preview -->
+            <div class="card-dark">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-raj mb-0" style="font-size:1rem;">Recent Complaints</h6>
+                <button onclick="showSection('complaints')" style="background:none;border:none;color:var(--accent-blue);font-size:0.82rem;cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;">
+                  View All →
+                </button>
+              </div>
+              <div id="recentComplaintsTable">
+                <div style="text-align:center;padding:2rem;color:var(--text-muted);">
+                  <div class="spinner-sm mx-auto mb-2" style="display:block;width:24px;height:24px;border-width:3px;"></div>
+                  Loading...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── COMPLAINTS SECTION ── -->
+          <div id="section-complaints" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <h2 class="fw-raj mb-0">My Complaints</h2>
+              <a href="/complaint" class="btn-primary-custom"><i class="bi bi-plus-lg"></i> New Complaint</a>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="card-dark mb-3">
+              <div class="row gy-2 align-items-end">
+                <div class="col-md-4">
+                  <label class="form-label">Search</label>
+                  <div class="input-group">
+                    <span class="input-group-text" style="background:var(--navy-light);border-color:var(--border);color:var(--text-muted);">
+                      <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search by ID, name, or crime type..." />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Filter by Status</label>
+                  <select class="form-select" id="statusFilter">
+                    <option value="">All Status</option>
+                    <option>Pending</option>
+                    <option>Under Review</option>
+                    <option>Investigating</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Filter by Type</label>
+                  <select class="form-select" id="typeFilter">
+                    <option value="">All Types</option>
+                    <option>Online Fraud</option>
+                    <option>Cyberbullying</option>
+                    <option>Identity Theft</option>
+                    <option>Phishing</option>
+                    <option>Hacking</option>
+                    <option>Ransomware</option>
+                    <option>Social Media Crime</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <button class="btn-primary-custom w-100 justify-content-center" onclick="loadComplaints()">
+                    <i class="bi bi-funnel"></i> Filter
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="complaintsTableContainer"></div>
+          </div>
+
+          <!-- ── MANAGE SECTION (Admin) ── -->
+          <div id="section-manage" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="fw-raj mb-0"><i class="bi bi-sliders2 me-2 text-red"></i>Manage All Cases</h2>
+              <span class="badge-status badge-Pending" id="adminComplaintCount">Loading...</span>
+            </div>
+            <div id="manageTableContainer">
+              <div style="text-align:center;padding:3rem;color:var(--text-muted);">Loading complaints...</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Update Status Modal ── -->
+  <div class="modal fade" id="updateModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-raj"><i class="bi bi-pencil me-2"></i>Update Complaint</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="updateId" />
+          <div class="mb-3">
+            <label class="form-label">Complaint ID</label>
+            <input type="text" class="form-control" id="updateComplaintId" readonly />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status *</label>
+            <select class="form-select" id="updateStatus">
+              <option>Pending</option>
+              <option>Under Review</option>
+              <option>Investigating</option>
+              <option>Resolved</option>
+              <option>Closed</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Priority *</label>
+            <select class="form-select" id="updatePriority">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Admin Remarks</label>
+            <textarea class="form-control" id="updateRemarks" rows="3" placeholder="Add remarks or notes..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn-primary-custom" id="saveUpdateBtn" onclick="saveUpdate()">
+            <i class="bi bi-save"></i> Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── View Complaint Modal ── -->
+  <div class="modal fade" id="viewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-raj"><i class="bi bi-file-earmark-text me-2"></i>Complaint Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="viewModalBody">Loading...</div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-custom" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    let allComplaints = [];
+    let isAdmin = false;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderNavbar('dashboard');
+      renderFooter();
+
+      if (!requireAuth()) return;
+
+      const user = Auth.getUser();
+      isAdmin = Auth.isAdmin();
+
+      // Welcome text
+      document.getElementById('welcomeTitle').textContent = isAdmin ? 'Admin Dashboard' : 'My Dashboard';
+      document.getElementById('welcomeSub').textContent = isAdmin
+        ? `Welcome back, ${user.fullName} (Administrator)`
+        : `Welcome back, ${user.fullName}`;
+
+      // Show admin menu items
+      if (isAdmin) {
+        document.getElementById('adminSidebarSection').style.display = '';
+        document.getElementById('btn-manage').style.display = '';
+        document.getElementById('adminStats').style.display = '';
+        document.getElementById('userStats').style.display = 'none';
+        loadAdminStats();
+      } else {
+        document.getElementById('adminStats').style.display = 'none';
+      }
+
+      await loadRecentComplaints();
+    });
+
+    // ── Section switcher ──────────────────────
+    function showSection(name) {
+      ['overview','complaints','manage'].forEach(s => {
+        document.getElementById(`section-${s}`).style.display = 'none';
+        const btn = document.getElementById(`btn-${s}`);
+        if (btn) btn.classList.remove('active');
+      });
+      document.getElementById(`section-${name}`).style.display = '';
+      const activeBtn = document.getElementById(`btn-${name}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (name === 'complaints') loadComplaints();
+      if (name === 'manage') loadManageComplaints();
+    }
+
+    // ── Load Admin Stats ──────────────────────
+    async function loadAdminStats() {
+      try {
+        const { ok, data } = await apiRequest('GET', '/complaints/stats', null, true);
+        if (!ok) return;
+        const s = data.stats;
+        document.getElementById('statTotal').textContent = s.total;
+        document.getElementById('statPending').textContent = s.pending;
+        document.getElementById('statInvestigating').textContent = s.investigating;
+        document.getElementById('statResolved').textContent = s.resolved;
+
+        // Crime type chart (simple bar chart)
+        const chart = document.getElementById('crimeTypeChart');
+        const maxCount = Math.max(...data.byType.map(t => t.count), 1);
+        chart.innerHTML = data.byType.slice(0, 8).map(t => `
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div style="min-width:130px;font-size:0.78rem;color:var(--text-muted);">${t._id}</div>
+            <div style="flex:1;background:var(--navy-light);border-radius:4px;height:10px;overflow:hidden;">
+              <div style="width:${(t.count/maxCount)*100}%;height:100%;background:var(--accent-red);border-radius:4px;transition:width 0.5s;"></div>
+            </div>
+            <div style="min-width:24px;font-size:0.78rem;font-weight:600;font-family:'Rajdhani',sans-serif;">${t.count}</div>
+          </div>`).join('');
+      } catch(e) {}
+    }
+
+    // ── Load Recent Complaints (Overview) ──────
+    async function loadRecentComplaints() {
+      try {
+        const params = isAdmin ? '' : '';
+        const { ok, data } = await apiRequest('GET', '/complaints?limit=5', null, true);
+        if (!ok) { document.getElementById('recentComplaintsTable').innerHTML = '<p style="color:var(--text-muted);">Could not load.</p>'; return; }
+
+        const complaints = data.complaints.slice(0, 5);
+
+        // User stats
+        if (!isAdmin) {
+          document.getElementById('userTotal').textContent = data.count;
+          document.getElementById('userPending').textContent = complaints.filter(c => c.status === 'Pending').length;
+          document.getElementById('userInvestigating').textContent = complaints.filter(c => c.status === 'Investigating' || c.status === 'Under Review').length;
+          document.getElementById('userResolved').textContent = complaints.filter(c => c.status === 'Resolved').length;
+        }
+
+        if (!complaints.length) {
+          document.getElementById('recentComplaintsTable').innerHTML = `
+            <div style="text-align:center;padding:2rem;color:var(--text-muted);">
+              <i class="bi bi-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+              No complaints yet. <a href="/complaint" style="color:var(--accent-red);">File one now →</a>
+            </div>`;
+          return;
+        }
+
+        document.getElementById('recentComplaintsTable').innerHTML = buildComplaintsTable(complaints, false);
+      } catch(e) {
+        document.getElementById('recentComplaintsTable').innerHTML = '<p style="color:var(--text-muted);">Error loading data.</p>';
+      }
+    }
+
+    // ── Load Complaints (Table) ────────────────
+    async function loadComplaints() {
+      const container = document.getElementById('complaintsTableContainer');
+      container.innerHTML = `<div style="text-align:center;padding:3rem;color:var(--text-muted);"><div class="spinner-sm mx-auto mb-2" style="display:block;width:24px;height:24px;border-width:3px;"></div>Loading...</div>`;
+
+      const search = document.getElementById('searchInput').value.trim();
+      const status = document.getElementById('statusFilter').value;
+      const crimeType = document.getElementById('typeFilter').value;
+
+      let url = '/complaints?';
+      if (search) url += `search=${encodeURIComponent(search)}&`;
+      if (status) url += `status=${encodeURIComponent(status)}&`;
+      if (crimeType) url += `crimeType=${encodeURIComponent(crimeType)}&`;
+
+      try {
+        const { ok, data } = await apiRequest('GET', url, null, true);
+        if (!ok) { container.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Error loading.</p>'; return; }
+        allComplaints = data.complaints;
+        if (!allComplaints.length) {
+          container.innerHTML = `<div class="card-dark text-center py-4" style="color:var(--text-muted);"><i class="bi bi-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>No complaints found.</div>`;
+          return;
+        }
+        container.innerHTML = buildComplaintsTable(allComplaints, isAdmin);
+      } catch(e) {
+        container.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Network error.</p>';
+      }
+    }
+
+    // ── Load Manage Table (Admin) ──────────────
+    async function loadManageComplaints() {
+      const container = document.getElementById('manageTableContainer');
+      container.innerHTML = `<div style="text-align:center;padding:3rem;color:var(--text-muted);">Loading...</div>`;
+      try {
+        const { ok, data } = await apiRequest('GET', '/complaints', null, true);
+        if (!ok) { container.innerHTML = '<p>Error.</p>'; return; }
+        document.getElementById('adminComplaintCount').textContent = `${data.count} total`;
+        container.innerHTML = buildComplaintsTable(data.complaints, true);
+      } catch(e) {}
+    }
+
+    // ── Build Table HTML ───────────────────────
+    function buildComplaintsTable(complaints, showActions) {
+      if (!complaints.length) return '<p style="color:var(--text-muted);">No records.</p>';
+      return `
+        <div class="table-responsive">
+          <table class="table table-dark-custom table-borderless mb-0">
+            <thead>
+              <tr>
+                <th>Complaint ID</th>
+                <th>Type</th>
+                <th>${showActions && isAdmin ? 'Complainant' : 'Date'}</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${complaints.map(c => `
+                <tr>
+                  <td><span style="font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--accent-red);">${c.complaintId}</span></td>
+                  <td><span class="crime-chip">${c.crimeType}</span></td>
+                  <td style="font-size:0.83rem;color:var(--text-muted);">
+                    ${showActions && isAdmin
+                      ? (c.userId?.fullName || 'N/A')
+                      : formatDate(c.createdAt)}
+                  </td>
+                  <td><span class="badge-status badge-${c.status.replace(' ','\\ ')}">${c.status}</span></td>
+                  <td><span class="badge-status badge-${c.priority}">${c.priority}</span></td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button onclick="viewComplaint('${c._id}')" title="View"
+                        style="background:rgba(69,123,157,0.2);border:1px solid rgba(69,123,157,0.4);color:#74c0fc;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      ${showActions && isAdmin ? `
+                      <button onclick="openUpdateModal('${c._id}','${c.complaintId}','${c.status}','${c.priority}',\`${(c.adminRemarks||'').replace(/`/g,"'")}\`)" title="Edit"
+                        style="background:rgba(244,162,97,0.2);border:1px solid rgba(244,162,97,0.4);color:var(--accent-gold);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button onclick="deleteComplaint('${c._id}')" title="Delete"
+                        style="background:rgba(230,57,70,0.2);border:1px solid rgba(230,57,70,0.4);color:var(--accent-red);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.78rem;">
+                        <i class="bi bi-trash"></i>
+                      </button>` : ''}
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    // ── View Complaint ─────────────────────────
+    async function viewComplaint(id) {
+      const modal = new bootstrap.Modal(document.getElementById('viewModal'));
+      document.getElementById('viewModalBody').innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</div>';
+      modal.show();
+      try {
+        const { ok, data } = await apiRequest('GET', `/complaints/${id}`, null, true);
+        if (!ok) { document.getElementById('viewModalBody').innerHTML = '<p style="color:var(--text-muted);">Not found.</p>'; return; }
+        const c = data.complaint;
+        document.getElementById('viewModalBody').innerHTML = `
+          <div class="row gy-3">
+            <div class="col-12">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span style="font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:var(--accent-red);">${c.complaintId}</span>
+                <span class="badge-status badge-${c.status.replace(' ','\\ ')}">${c.status}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Filed: ${formatDate(c.createdAt)}</div>
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Crime Type</div>
+              <div style="font-weight:600;">${c.crimeType}</div>
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Incident Date</div>
+              <div style="font-weight:600;">${formatDate(c.incidentDate)}</div>
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Complainant</div>
+              <div style="font-weight:600;">${c.complainantName}</div>
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Location</div>
+              <div style="font-weight:600;">${c.incidentLocation}</div>
+            </div>
+            <div class="col-12">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Description</div>
+              <div style="background:var(--navy-light);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:0.88rem;line-height:1.6;">${c.description}</div>
+            </div>
+            ${c.suspectInfo && c.suspectInfo !== 'Unknown' ? `
+            <div class="col-12">
+              <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Suspect Info</div>
+              <div style="background:var(--navy-light);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:0.88rem;">${c.suspectInfo}</div>
+            </div>` : ''}
+            ${c.adminRemarks ? `
+            <div class="col-12">
+              <div style="font-size:0.72rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Admin Remarks</div>
+              <div style="background:rgba(244,162,97,0.08);border:1px solid rgba(244,162,97,0.3);border-radius:8px;padding:12px;font-size:0.88rem;">${c.adminRemarks}</div>
+            </div>` : ''}
+            <div class="col-12">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge-status badge-${c.priority}">Priority: ${c.priority}</span>
+                <span class="badge-status badge-${c.status.replace(' ','\\ ')}">${c.status}</span>
+              </div>
+            </div>
+          </div>`;
+      } catch(e) {
+        document.getElementById('viewModalBody').innerHTML = '<p style="color:var(--text-muted);">Error loading.</p>';
+      }
+    }
+
+    // ── Open Update Modal ──────────────────────
+    function openUpdateModal(id, complaintId, status, priority, remarks) {
+      document.getElementById('updateId').value = id;
+      document.getElementById('updateComplaintId').value = complaintId;
+      document.getElementById('updateStatus').value = status;
+      document.getElementById('updatePriority').value = priority;
+      document.getElementById('updateRemarks').value = remarks;
+      new bootstrap.Modal(document.getElementById('updateModal')).show();
+    }
+
+    // ── Save Update ────────────────────────────
+    async function saveUpdate() {
+      const btn = document.getElementById('saveUpdateBtn');
+      setButtonLoading(btn, true);
+      const id = document.getElementById('updateId').value;
+      try {
+        const { ok, data } = await apiRequest('PUT', `/complaints/${id}`, {
+          status: document.getElementById('updateStatus').value,
+          priority: document.getElementById('updatePriority').value,
+          adminRemarks: document.getElementById('updateRemarks').value
+        }, true);
+        if (ok) {
+          bootstrap.Modal.getInstance(document.getElementById('updateModal')).hide();
+          showToast(data.message, 'success');
+          loadManageComplaints();
+          loadRecentComplaints();
+        } else {
+          showToast(data.message, 'error');
+        }
+      } catch(e) {
+        showToast('Network error.', 'error');
+      } finally {
+        setButtonLoading(btn, false);
+      }
+    }
+
+    // ── Delete Complaint ───────────────────────
+    async function deleteComplaint(id) {
+      if (!confirm('Are you sure you want to delete this complaint? This action cannot be undone.')) return;
+      try {
+        const { ok, data } = await apiRequest('DELETE', `/complaints/${id}`, null, true);
+        if (ok) {
+          showToast(data.message, 'success');
+          loadManageComplaints();
+          loadRecentComplaints();
+          if (isAdmin) loadAdminStats();
+        } else {
+          showToast(data.message, 'error');
+        }
+      } catch(e) {
+        showToast('Network error.', 'error');
+      }
+    }
+
+    // ── Search on Enter ────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+          searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loadComplaints();
+          });
+        }
+      }, 500);
+    });
+  </script>
+</body>
+</html>
